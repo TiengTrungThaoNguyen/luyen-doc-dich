@@ -428,7 +428,7 @@ const AI_ON=!!API&&CFG.AI!==false;
 (function(){const B=CFG.BRAND||{};const tx=(id,v)=>{const e=document.getElementById(id);if(e&&v)e.textContent=v;};
   tx('bnName',B.NAME);tx('bnTag',B.SLOGAN);tx('ftName',B.NAME_SHORT||B.NAME);
   const ph=String(B.PHONE||'').trim();if(ph){tx('bnPhone','SĐT/Zalo: '+ph);tx('ftZalo','SĐT/Zalo '+ph);const z='https://zalo.me/'+ph.replace(/\D/g,'');['bnZalo','ftZalo'].forEach(i=>{const e=document.getElementById(i);if(e)e.href=z;});}
-  const lg=String(B.LOGO||'').trim();if(lg&&/^[\w.\/-]+$/.test(lg)){const s=document.getElementById('bnLogo');if(s){const im=new Image();im.alt=B.NAME||'Logo';im.src=lg;im.onload=()=>{s.replaceWith(im);const bn=document.getElementById('bnHome');if(bn)bn.classList.add('haslogo');};}}
+  const lg=String(B.LOGO||'logo.png').trim();if(lg&&/^[\w.\/-]+$/.test(lg)){const s=document.getElementById('bnLogo');if(s){const im=new Image();im.alt=B.NAME||'Logo';im.src=lg;im.onload=()=>{s.replaceWith(im);const bn=document.getElementById('bnHome');if(bn)bn.classList.add('haslogo');};}}
   const hex=v=>{v=String(v||'').trim();return /^#[0-9a-fA-F]{6}$/.test(v)?v:'';};const rs=document.documentElement.style;
   const c=hex(B.COLOR);if(c){rs.setProperty('--blue',`light-dark(${c}, color-mix(in srgb, ${c} 45%, white))`);rs.setProperty('--band',`light-dark(${c}, color-mix(in srgb, ${c} 55%, black))`);rs.setProperty('--bluebg',`light-dark(color-mix(in srgb, ${c} 10%, white), color-mix(in srgb, ${c} 22%, #0e1511))`);rs.setProperty('--hill1',`light-dark(color-mix(in srgb, ${c} 75%, white), color-mix(in srgb, ${c} 60%, black))`);rs.setProperty('--hill2',`light-dark(color-mix(in srgb, ${c} 55%, white), color-mix(in srgb, ${c} 75%, black))`);}
   const a=hex(B.ACCENT);if(a)rs.setProperty('--sun',a);
