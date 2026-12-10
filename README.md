@@ -83,6 +83,15 @@ Gửi link này cho học sinh là xong.
 - **Xem bài nộp:** mở tab **BaiNop**. Mỗi lần nộp là một dòng, gồm thời gian, tên, bài, số câu đúng, bản dịch, lỗi tự đánh dấu và nhận xét của AI. Cột cuối để bạn ghi nhận xét của mình. Bạn có thể dùng **Dữ liệu → Tạo bộ lọc** để lọc theo học sinh hoặc theo bài.
 - **Thêm cấp HSK 7–9:** nhân bản một tab HSK rồi đổi tên thành `HSK7`, `HSK8`, `HSK9`.
 
+## Duyệt tên học sinh
+
+- Học sinh mở trang, nhập **họ tên và lớp**, bấm **Vào học**. Tên được ghi vào tab **HocSinh** (tự tạo) ở trạng thái chờ.
+- Thầy cô mở tab HocSinh (hoặc menu **Luyện đọc dịch → Mở danh sách học sinh**) và **tích ô "Duyệt"** cạnh tên. Muốn duyệt hết một lượt: **Luyện đọc dịch → Duyệt tất cả học sinh đang chờ**.
+- Học sinh bấm **Vào học** lần nữa là vào được. Máy đó được ghi nhớ, lần sau tự vào.
+- Muốn chặn một em: bỏ tích ô Duyệt (hoặc xóa dòng). Em đó sẽ bị khóa ngay lần mở trang hoặc nộp bài tiếp theo.
+- Chưa được duyệt thì không xem được bài, không nộp bài và không dùng được nhận xét AI.
+- Muốn tắt việc duyệt: Apps Script → Cài đặt dự án → Thuộc tính tập lệnh → thêm `DUYET_HOC_SINH` = `khong`.
+
 ## Đổi phong cách trang
 
 Mở `config.js` trên GitHub (bấm biểu tượng bút chì), sửa phần `BRAND`, rồi bấm **Commit changes**. Khoảng 1 phút sau trang sẽ đổi theo.
