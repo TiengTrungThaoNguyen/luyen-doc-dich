@@ -212,6 +212,12 @@ body.focus .rd{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:
 .who.warn{color:var(--red)}
 .pic{margin:0 0 18px}
 .pic img{display:block;width:100%;max-height:440px;object-fit:contain;border-radius:14px;background:var(--pan)}
+/* Ảnh nhỏ nằm góc phải, chữ chạy vòng bên trái rồi tràn xuống dưới */
+.rdwrap{display:flow-root}
+.rdwrap .pic{float:right;width:min(36%,340px);margin:6px 0 14px 24px}
+.rdwrap .pic img{max-height:300px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.rdwrap .paper{display:block}
+@media(max-width:600px){.rdwrap .pic{width:42%;margin:4px 0 10px 12px}.rdwrap .pic img{max-height:200px}}
 .seg2{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .vbig{margin:0;font-size:19px;line-height:1.75}
 .pass,.vbig,.model p{white-space:pre-line}
@@ -730,8 +736,8 @@ function renderWS(){
   const ptitle=S.panel==='tr'?(zv?'Dịch cả bài sang tiếng Việt':'Dịch cả bài sang tiếng Trung'):'Câu hỏi 回答问题';
   $('#ws').innerHTML=`<div class="fbar"><button class="btn backb" data-act="back">← Danh sách bài</button><label class="py"><input type="checkbox" id="py2"${S.py?' checked':''}> Pinyin</label>${zv?'<button class="btn tts" data-act="say" data-t="all">Nghe bài</button>':''}<span class="sp"></span><button class="btn" data-act="gotr">${zv?'Xuống khung dịch':'Xuống khung dịch'}</button>${hasQ?pb('q','Câu hỏi'):''}${fsOk?`<button class="btn" data-act="fs">${document.fullscreenElement?'Thoát toàn màn hình':'Toàn màn hình'}</button>`:''}</div>
 <div class="stage${S.panel?' open':''}"><div class="reader"><div class="rh"><p class="tag">HSK ${l.level}</p><h2>${esc(l.title)}</h2>${l.zt?`<p class="zt zh">${esc(l.zt)}</p>`:''}</div>
-${im||canImg?`<figure class="pic">${im?`<img src="${esc(im)}" referrerpolicy="no-referrer" alt="Hình minh họa cho bài ${esc(l.title)}">`:''}${canImg?`<div class="acts"><label class="btn" for="imgf">${im?'Đổi ảnh':'Thêm ảnh cho bài này'}</label><input type="file" id="imgf" accept="image/*" hidden>${im?'<button class="btn" data-act="imgdel">Bỏ ảnh</button>':''}<span class="sv" id="imgmsg">${im?'':'Chỉ giáo viên thấy nút này.'}</span></div>`:''}</figure>`:''}
-${readerHTML(l)}
+<div class="rdwrap">${im||canImg?`<figure class="pic">${im?`<img src="${esc(im)}" referrerpolicy="no-referrer" alt="Hình minh họa cho bài ${esc(l.title)}">`:''}${canImg?`<div class="acts"><label class="btn" for="imgf">${im?'Đổi ảnh':'Thêm ảnh cho bài này'}</label><input type="file" id="imgf" accept="image/*" hidden>${im?'<button class="btn" data-act="imgdel">Bỏ ảnh</button>':''}<span class="sv" id="imgmsg">${im?'':'Chỉ giáo viên thấy nút này.'}</span></div>`:''}</figure>`:''}
+${readerHTML(l)}</div>
 <section class="card trbox" id="trbox"><h3>${zv?'Dịch cả bài sang tiếng Việt':'Dịch cả bài sang tiếng Trung'}</h3>${nameLine()}${trHTML(l,a)}</section></div>
 ${S.panel?`<section class="drw" aria-label="${esc(ptitle)}"><div class="dh"><h3>${esc(ptitle)}</h3><button class="btn" data-act="panel" data-p="">Đóng</button></div><details class="msrc"><summary>Xem lại bài đọc</summary>${readerHTML(l)}</details>${nameLine()}${qHTML(l,a)}</section>`:''}</div>`;
   const pim=document.querySelector('.pic img');
