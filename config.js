@@ -3,7 +3,7 @@ window.LDD_CONFIG = {
   // Dán đường link Web App của Google Apps Script vào giữa hai dấu nháy
   // (link có dạng https://script.google.com/macros/s/....../exec).
   // Để trống thì trang chỉ hiện 12 bài mẫu và chưa nộp bài được.
-  API_URL: "https://script.google.com/macros/s/AKfycbxFUHXC4BKmShy-t3CpjCceNpEURs9sZ0UY1W8QKIg8gDTnntIUK1mpGrlUq16_i6k4/exec",
+  API_URL: "https://script.google.com/macros/s/AKfycbxx1pc2j2LevGW1i2Hq7YP9TU8c66QkdW2xARghKKZpVbbxdDOL9zxtWhkXL_Hrr0D2/exec",
 
   // Bật (true) hoặc tắt (false) nút "Nhờ AI nhận xét" dùng Google Gemini.
   AI: true,
